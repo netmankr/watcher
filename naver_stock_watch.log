@@ -1,0 +1,2 @@
+[2026-12-17 14:39:18] >>> 재고 입고 감지: 알림 테스트  https://m.brand.naver.com/nongshim/products/13629198472
+[2026-12-17 14:39:18] 브라우저 열기 실패: webbrowser.open 이 False 반환 (기본 브라우저를 못 찾음) | 주소를 직접 여세요: https://m.brand.naver.com/nongshim/products/13629198472

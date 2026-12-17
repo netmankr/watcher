@@ -285,16 +285,46 @@ def ntfy(title, text, url):
         log("ntfy 전송 실패: %r" % (e,))
 
 
+def open_page(url):
+    """상품 페이지를 기본 브라우저로 연다. 실패하면 이유를 로그에 남긴다."""
+    errors = []
+    try:
+        if webbrowser.open(url):
+            log("브라우저로 상품 페이지를 열었습니다")
+            return True
+        errors.append("webbrowser.open 이 False 반환 (기본 브라우저를 못 찾음)")
+    except Exception as e:
+        errors.append("webbrowser: %r" % (e,))
+    try:
+        if IS_WIN:
+            os.startfile(url)
+            log("브라우저로 상품 페이지를 열었습니다 (startfile)")
+            return True
+        if shutil.which("termux-open-url"):
+            subprocess.run(["termux-open-url", url], check=False)
+            log("termux-open-url 로 상품 페이지를 열었습니다")
+            return True
+        if IS_MAC and shutil.which("open"):
+            subprocess.run(["open", url], check=False)
+            log("브라우저로 상품 페이지를 열었습니다 (open)")
+            return True
+        if shutil.which("xdg-open"):
+            subprocess.run(["xdg-open", url], check=False)
+            log("브라우저로 상품 페이지를 열었습니다 (xdg-open)")
+            return True
+    except Exception as e:
+        errors.append("대체 방법: %r" % (e,))
+    log("브라우저 열기 실패: %s | 주소를 직접 여세요: %s" % (" / ".join(errors), url))
+    return False
+
+
 def alert(label, url, note=""):
     title = "재고 입고! %s" % label
     body = "%s\n%s" % (note, url)
     log("=" * 60, to_file=False)
     log(">>> 재고 입고 감지: %s  %s" % (label, url))
     log("=" * 60, to_file=False)
-    try:
-        webbrowser.open(url)      # 결제까지 최단 경로: 상품 페이지를 즉시 띄움
-    except Exception:
-        pass
+    open_page(url)                # 결제까지 최단 경로: 상품 페이지를 즉시 띄움
     os_notify(title, body)
     msg = "🚨 재고 입고!\n%s\n%s\n%s" % (label, note, url)
     telegram(msg)
