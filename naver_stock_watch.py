@@ -336,8 +336,10 @@ def main():
 
     log("감시 시작 — 상품 %d개, 주기 %d초 (+-%ds). 로그: %s"
         % (len(PRODUCTS), args.interval, JITTER, LOG_PATH))
-    if not (os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("DISCORD_WEBHOOK")):
-        log("참고: 휴대폰 푸시 미설정 (TELEGRAM_BOT_TOKEN/CHAT_ID 또는 DISCORD_WEBHOOK)")
+    if os.environ.get("NTFY_TOPIC"):
+        log("ntfy 푸시 설정됨: 주제 '%s'" % os.environ["NTFY_TOPIC"])
+    elif not (os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("DISCORD_WEBHOOK")):
+        log("경고: 휴대폰 푸시 미설정 (NTFY_TOPIC 또는 TELEGRAM/DISCORD) — 재고가 풀려도 폰으로 알림이 가지 않습니다")
 
     last_state = {}
     last_alert = {}
