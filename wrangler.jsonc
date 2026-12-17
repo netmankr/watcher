@@ -1,0 +1,6 @@
+{
+  "name": "stock-watch",
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "triggers": { "crons": ["* * * * *"] }
+}
