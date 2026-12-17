@@ -37,9 +37,9 @@ from datetime import datetime
 # 감시 대상
 # ----------------------------------------------------------------------------
 PRODUCTS = [
-    ("상품A 13629198472", "https://m.brand.naver.com/nongshim/products/13629198472"),
-    ("상품B 13678306472", "https://m.brand.naver.com/nongshim/products/13678306472"),
-    ("상품C 13678298476", "https://m.brand.naver.com/nongshim/products/13678298476"),
+    ("파워오투 6개", "https://m.brand.naver.com/nongshim/products/13629198472"),
+    ("파워오투 24개", "https://m.brand.naver.com/nongshim/products/13678306472"),
+    ("파워오투 12개", "https://m.brand.naver.com/nongshim/products/13678298476"),
 ]
 
 DEFAULT_INTERVAL = 20        # 초. 10초 미만은 차단 위험이 큽니다.
@@ -170,7 +170,7 @@ def verdict(html):
     st = sig.get("saleStatus", [])
     stocks = sig.get("stockQuantity", [])
     if "SALE" in st and stocks and max(stocks) > 0:
-        return "IN", sig, "saleStatus=SALE, stock=%d" % max(stocks)
+        return "IN", sig, "재고 %d개" % max(stocks)
     if any(s in st for s in ("OUTOFSTOCK", "SUSPENSION", "CLOSE", "PROHIBITION")):
         return "OUT", sig, "saleStatus=%s" % ",".join(st)
     if stocks and max(stocks) > 0 and "SALE" in st:
@@ -299,7 +299,7 @@ def alert(label, url, note=""):
     msg = "🚨 재고 입고!\n%s\n%s\n%s" % (label, note, url)
     telegram(msg)
     discord(msg)
-    ntfy(title, note, url)
+    ntfy(title, "%s - 지금 바로 구매하세요" % note if note else "지금 바로 구매하세요", url)
     beep(12)
 
 

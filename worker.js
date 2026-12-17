@@ -9,9 +9,9 @@
 // KV 바인딩(선택, 권장): 변수명 STATE  -> 중복 알림 방지 + 차단 상태 알림
 
 const PRODUCTS = [
-  { label: "상품A 13629198472", url: "https://m.brand.naver.com/nongshim/products/13629198472" },
-  { label: "상품B 13678306472", url: "https://m.brand.naver.com/nongshim/products/13678306472" },
-  { label: "상품C 13678298476", url: "https://m.brand.naver.com/nongshim/products/13678298476" },
+  { label: "파워오투 6개", url: "https://m.brand.naver.com/nongshim/products/13629198472" },
+  { label: "파워오투 24개", url: "https://m.brand.naver.com/nongshim/products/13678306472" },
+  { label: "파워오투 12개", url: "https://m.brand.naver.com/nongshim/products/13678298476" },
 ];
 
 const HEADERS = {
@@ -68,7 +68,7 @@ function verdict(html) {
   const st = sig.saleStatus || [];
   const stocks = sig.stockQuantity || [];
   const maxStock = stocks.length ? Math.max(...stocks) : 0;
-  if (st.includes("SALE") && stocks.length && maxStock > 0) return ["IN", sig, `saleStatus=SALE, stock=${maxStock}`];
+  if (st.includes("SALE") && stocks.length && maxStock > 0) return ["IN", sig, `재고 ${maxStock}개`];
   if (["OUTOFSTOCK", "SUSPENSION", "CLOSE", "PROHIBITION"].some(s => st.includes(s))) return ["OUT", sig, `saleStatus=${st.join(",")}`];
   if (stocks.length && maxStock === 0) return ["OUT", sig, "stock=0"];
 
